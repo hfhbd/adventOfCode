@@ -11,6 +11,7 @@ import org.gradle.features.binding.ProjectFeatureApplyAction
 import org.gradle.features.binding.ProjectFeatureBinding
 import org.gradle.features.binding.ProjectFeatureBindingBuilder
 import org.gradle.features.dsl.bindProjectFeature
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 import javax.inject.Inject
 
 @BindsProjectFeature(TestFixturesFeature::class)
@@ -26,14 +27,14 @@ abstract class TestFixturesFeature : Plugin<Project>, ProjectFeatureBinding {
     abstract class ApplyAction @Inject constructor(
         private val pluginManager: PluginManager,
         private val configurations: ConfigurationContainer,
-    ) : ProjectFeatureApplyAction<TestFixturesDefinition, BuildModel.None, org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType> {
+    ) : ProjectFeatureApplyAction<TestFixturesDefinition, BuildModel.None, JvmApplicationProjectType> {
 
 
         override fun apply(
             context: ProjectFeatureApplicationContext,
             definition: TestFixturesDefinition,
             buildModel: BuildModel.None,
-            parentDefinition: org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType,
+            parentDefinition: JvmApplicationProjectType,
         ) {
             pluginManager.apply("java-test-fixtures")
             configurations.wire("testFixtures", definition.dependencies)

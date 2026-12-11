@@ -15,7 +15,6 @@ import org.gradle.features.annotations.RegistersProjectFeatures
     DetektFeature::class,
 
     MavenPublishFeature::class,
-    PublishToMavenCentralFeature::class,
     PublishToGitHubPackagesFeature::class,
 
     KotlinTestJvmTestSuiteFeature::class

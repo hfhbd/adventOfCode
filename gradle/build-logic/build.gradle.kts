@@ -4,7 +4,6 @@ plugins {
 
 dependencies {
     implementation(libs.plugins.kotlin.ecosystem.dep)
-    implementation(libs.plugins.mavencentral.dep)
     implementation(libs.plugins.detekt.dep)
     implementation(libs.plugins.foojay.dep)
     implementation(libs.plugins.sigstore.dep)

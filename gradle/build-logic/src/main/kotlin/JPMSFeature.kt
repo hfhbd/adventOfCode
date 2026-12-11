@@ -17,7 +17,7 @@ import org.gradle.features.binding.ProjectFeatureBindingBuilder
 import org.gradle.features.dsl.bindProjectFeature
 import org.gradle.kotlin.dsl.named
 import org.gradle.process.CommandLineArgumentProvider
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import javax.inject.Inject
 

@@ -29,7 +29,7 @@ import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.named
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.tasks.DokkaGenerateTask
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 import javax.inject.Inject
 
 @BindsProjectFeature(DokkaFeature::class)
