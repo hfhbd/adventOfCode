@@ -21,7 +21,7 @@ import org.gradle.features.dsl.bindProjectFeature
 import org.gradle.kotlin.dsl.create
 import org.gradle.kotlin.dsl.get
 import org.gradle.kotlin.dsl.withType
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 import javax.inject.Inject
 
 @BindsProjectFeature(MavenPublishFeature::class)

@@ -20,7 +20,7 @@ import org.gradle.features.registration.TaskRegistrar
 import org.gradle.kotlin.dsl.get
 import org.gradle.kotlin.dsl.named
 import javax.inject.Inject
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 
 @BindsProjectFeature(DetektFeature::class)
 abstract class DetektFeature : Plugin<Project>, ProjectFeatureBinding {

@@ -97,8 +97,6 @@ defaults {
             publishToGitHubPackages {
                 url = "https://maven.pkg.github.com/hfhbd/adventOfCode"
             }
-            publishToMavenCentral {
-            }
         }
     }
 
