@@ -1,0 +1,13 @@
+package org.gradle
+
+record ProjectDependency {
+  project: String?
+}
+
+type Artifact = String | Symbol
+
+record ExternalModuleDependency {
+  artifact: Artifact
+}
+
+type Dependency = ProjectDependency | ExternalModuleDependency | String | Symbol

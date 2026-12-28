@@ -1,0 +1,13 @@
+package org.gradle
+
+trait JvmComponentDependencies {
+  implementation: [Dependency]?
+  compileOnly: [Dependency]?
+  runtimeOnly: [Dependency]?
+  annotationProcessor: [Dependency]?
+}
+
+trait JvmLibraryDependencies {
+  api: [Dependency]?
+  compileOnlyApi: [Dependency]?
+}

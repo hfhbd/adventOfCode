@@ -1,0 +1,9 @@
+package io.github.hfhbd.adventofcode
+
+import org.gradle
+
+extension PublishToGitHubPackages for Maven {
+  publishToGitHubPackages {
+    url: String
+  }
+}

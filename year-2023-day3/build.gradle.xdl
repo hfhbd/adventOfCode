@@ -1,0 +1,15 @@
+kotlinJvmApplication {
+  jpms {
+    moduleName "io.github.hfhbd.adventofcode.year2023.day3"
+  }
+  testFixtures {
+    dependencies {
+      api [
+        {
+          project ":year-2023-day1"
+          testFixtures {}
+        },
+      ]
+    }
+  }
+}

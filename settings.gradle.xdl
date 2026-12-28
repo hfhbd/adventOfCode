@@ -1,0 +1,90 @@
+settings {
+  pluginManagement {
+    includedBuilds [
+      "gradle/build-logic",
+    ]
+    repositories [
+      :mavenCentral,
+      :gradlePluginPortal,
+    ]
+  }
+
+  plugins [{ id "myEcosystem" }, { id "org.gradle.toolchains.foojay-resolver-convention" version "1.0.0" }]
+
+  dependencyResolutionManagement {
+    repositories [
+      :mavenCentral,
+    ]
+  }
+
+  rootProject {
+    name "adventOfCode"
+  }
+
+  include [
+    ":year-2023-day1",
+    ":year-2023-day2",
+    ":year-2023-day3",
+  ]
+
+  defaults [
+    kotlinJvmApplication {
+      compilerOptions {
+        jvmTarget 21
+      }
+
+      testFixtures {}
+
+      jvmTestSuites {
+        suites [
+          "test": {
+
+          },
+        ]
+      }
+
+      maven {
+        pom {
+          name "hfhbd AdventOfCode"
+          description "hfhbd AdventOfCode"
+          url "https://github.com/hfhbd/adventOfCode"
+          licenses [
+            {
+              name "Apache-2.0"
+              url "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            },
+          ]
+
+          developers [
+            {
+              id "hfhbd"
+              name "Philip Wedemann"
+              email "mybztg+mavencentral@icloud.com"
+            },
+          ]
+
+          scm {
+            connection "scm:git://github.com/hfhbd/adventOfCode.git"
+            developerConnection "scm:git://github.com/hfhbd/adventOfCode.git"
+            url "https://github.com/hfhbd/adventOfCode"
+          }
+          issueManagement {
+            url "https://github.com/hfhbd/adventOfCode/issues"
+          }
+
+          distributionManagement {
+            repository {
+              id "github"
+              name "GitHub hfhbd Apache Maven Packages"
+              url "https://maven.pkg.github.com/hfhbd/adventOfCode"
+            }
+          }
+        }
+
+        publishToGitHubPackages {
+          url "https://maven.pkg.github.com/hfhbd/adventOfCode"
+        }
+      }
+    },
+  ]
+}

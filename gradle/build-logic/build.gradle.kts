@@ -1,18 +1,13 @@
 plugins {
-    `kotlin-dsl`
+    kotlin("jvm") version embeddedKotlinVersion
+    id("java-gradle-plugin")
+    id("xdl-gradle-plugin")
 }
 
 dependencies {
-    implementation(libs.plugins.kotlin.ecosystem.dep)
-    implementation(libs.plugins.detekt.dep)
+    implementation(libs.plugins.kotlin.jvm.dep)
     implementation(libs.plugins.foojay.dep)
     implementation(libs.plugins.sigstore.dep)
-    implementation(libs.plugins.dokka.dep)
-}
-
-gradlePlugin.plugins.register("myRepos") {
-    id = "myRepos"
-    implementationClass = "MyReposPlugin"
 }
 
 val Provider<PluginDependency>.dep: Provider<String> get() = map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}" }

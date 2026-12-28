@@ -1,0 +1,7 @@
+package org.gradle
+
+extension KotlinTestFramework for JvmTestSuite {
+  useKotlinTest {
+    version: String?
+  }
+}
