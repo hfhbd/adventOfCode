@@ -10,6 +10,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      packages: write
 
     environment:
       name: CD
@@ -31,5 +32,5 @@ jobs:
         env:
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.SIGNING_PRIVATE_KEY }}
           ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.SIGNING_PASSWORD }}
-          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ context.github_actor }}
-          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ context.github_token }}
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ github.token }}
