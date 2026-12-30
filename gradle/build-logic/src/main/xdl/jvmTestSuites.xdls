@@ -21,7 +21,7 @@ record JvmTestSuiteTarget {
 }
 
 record Testing {
-  dependsOnCheck: Bool = false
+  executesOnCheck: Bool = false
   javaForkOptions: JavaForkOptions?
 }
 
