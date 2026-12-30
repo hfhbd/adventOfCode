@@ -5,28 +5,18 @@ import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.dsl.DependencyFactory
 
 context(dependencyFactory: DependencyFactory, libs: VersionCatalog)
-fun ConfigurationContainer.wire(prefix: String, dependencies: JvmLibraryDependencies) {
-    named("${prefix}Api".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.api().map { it.toGradleDeps() })
-    }
-    named("${prefix}CompileOnlyApi".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.compileOnlyApi().map { it.toGradleDeps() })
-    }
-}
-
-context(dependencyFactory: DependencyFactory, libs: VersionCatalog)
 fun ConfigurationContainer.wire(prefix: String, dependencies: JvmComponentDependencies) {
     named("${prefix}Implementation".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.implementation().map { it.toGradleDeps() })
+        it.dependencies.addAllLater(dependencies.implementation().map { it.toGradleDeps() }.orElse(emptyList()))
     }
     named("${prefix}CompileOnly".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.compileOnly().map { it.toGradleDeps() })
+        it.dependencies.addAllLater(dependencies.compileOnly().map { it.toGradleDeps() }.orElse(emptyList()))
     }
     named("${prefix}RuntimeOnly".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.runtimeOnly().map { it.toGradleDeps() })
+        it.dependencies.addAllLater(dependencies.runtimeOnly().map { it.toGradleDeps() }.orElse(emptyList()))
     }
     named("${prefix}AnnotationProcessor".replaceFirstChar { it.lowercase() }) {
-        it.dependencies.addAllLater(dependencies.annotationProcessor().map { it.toGradleDeps() })
+        it.dependencies.addAllLater(dependencies.annotationProcessor().map { it.toGradleDeps() }.orElse(emptyList()))
     }
 }
 

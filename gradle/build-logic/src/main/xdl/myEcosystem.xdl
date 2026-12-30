@@ -5,8 +5,6 @@ plugin {
     :org.jetbrains.kotlin.KotlinJvmApplicationReaction,
     :io.github.hfhbd.adventofcode.JPMSReaction,
     :org.gradle.JvmTestSuiteReaction,
-    :org.gradle.KotlinTestJvmTestSuiteReaction,
-    :org.gradle.TestFixturesReaction,
     :org.gradle.MavenPublishReaction,
     :io.github.hfhbd.adventofcode.PublishToGitHubPackagesReaction,
   ]

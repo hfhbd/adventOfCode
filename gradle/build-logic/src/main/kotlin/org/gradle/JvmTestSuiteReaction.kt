@@ -21,13 +21,15 @@ class JvmTestSuiteReaction : Reaction<JvmTestSuites, Project> {
             for ((dclJvmSuiteName, dclJvmSuite) in data.suites().get()) {
                 val action: Action<JvmTestSuite> = Action { coreTestSuite ->
                     coreTestSuite.dependencies.implementation.bundle(
-                        dclJvmSuite.dependencies().flatMap { it.implementation().map { it.toGradleDeps() } })
+                        dclJvmSuite.dependencies().flatMap { it.implementation().map { it.toGradleDeps() } }.orElse(emptyList()))
                     coreTestSuite.dependencies.compileOnly.bundle(
-                        dclJvmSuite.dependencies().flatMap { it.compileOnly().map { it.toGradleDeps() } })
+                        dclJvmSuite.dependencies().flatMap { it.compileOnly().map { it.toGradleDeps() } }.orElse(emptyList()))
                     coreTestSuite.dependencies.runtimeOnly.bundle(
-                        dclJvmSuite.dependencies().flatMap { it.runtimeOnly().map { it.toGradleDeps() } })
+                        dclJvmSuite.dependencies().flatMap { it.runtimeOnly().map { it.toGradleDeps() } }.orElse(emptyList()))
                     coreTestSuite.dependencies.annotationProcessor.bundle(
-                        dclJvmSuite.dependencies().flatMap { it.annotationProcessor().map { it.toGradleDeps() } })
+                        dclJvmSuite.dependencies().flatMap { it.annotationProcessor().map { it.toGradleDeps() } }.orElse(emptyList()))
+
+                    coreTestSuite.useKotlinTest()
 
                     for ((dclTestSuiteTargetName, dclTestSuiteTarget) in dclJvmSuite.targets().orNull ?: emptyMap()) {
                         val action: Action<JvmTestSuiteTarget> = Action { coreJvmTestSuite ->

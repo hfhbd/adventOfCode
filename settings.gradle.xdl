@@ -33,13 +33,9 @@ settings {
         jvmTarget 21
       }
 
-      testFixtures {}
-
       jvmTestSuites {
         suites [
-          "test": {
-
-          },
+          "test": {},
         ]
       }
 

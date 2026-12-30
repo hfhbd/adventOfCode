@@ -13,7 +13,6 @@ kotlinJvmApplication {
         }
       },
       "integrationTest": {
-
         targets [
           "integrationTest": {
             testing {

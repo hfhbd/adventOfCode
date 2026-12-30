@@ -4,8 +4,8 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.xdl.Reaction
 import org.gradle.api.xdl.ReactionScope
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 import org.gradle.wire
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 
 class KotlinJvmApplicationReaction : Reaction<KotlinJvmApplication, Project> {
     override fun on(
