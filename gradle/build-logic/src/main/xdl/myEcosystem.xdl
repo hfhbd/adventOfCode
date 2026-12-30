@@ -1,0 +1,11 @@
+plugin {
+  displayName "My Ecosystem"
+  description "My Ecosystem"
+  reactions [
+    :org.jetbrains.kotlin.KotlinJvmApplicationReaction,
+    :io.github.hfhbd.adventofcode.JPMSReaction,
+    :org.gradle.JvmTestSuiteReaction,
+    :org.gradle.MavenPublishReaction,
+    :io.github.hfhbd.adventofcode.PublishToGitHubPackagesReaction,
+  ]
+}

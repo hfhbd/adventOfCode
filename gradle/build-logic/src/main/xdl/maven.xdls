@@ -1,0 +1,51 @@
+package org.gradle
+
+import org.jetbrains.kotlin
+
+extension Maven for KotlinJvmApplication {
+  maven {
+    pom: Pom?
+  }
+}
+
+record Pom {
+  name: String
+  description: String?
+  url: String?
+  licenses: [License]?
+  developers: [Developer]?
+  scm: SCM?
+  issueManagement: IssueManagement?
+  distributionManagement: DistributionManagement?
+}
+
+record License {
+  name: String
+  url: String?
+}
+
+record Developer {
+  id: String
+  name: String
+  email: String?
+}
+
+record SCM {
+  connection: String?
+  developerConnection: String?
+  url: String?
+}
+
+record IssueManagement {
+  url: String?
+}
+
+record DistributionManagement {
+  repository: Repository?
+}
+
+record Repository {
+  id: String
+  name: String
+  url: String
+}

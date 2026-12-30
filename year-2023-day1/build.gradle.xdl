@@ -1,0 +1,37 @@
+kotlinJvmApplication {
+  jpms {
+    moduleName "io.github.hfhbd.adventofcode.year2023.day1"
+  }
+
+  dependencies {}
+
+  jvmTestSuites {
+    suites [
+      "test": {
+        dependencies {
+          implementation [ProjectDependency {}]
+        }
+      },
+      "integrationTest": {
+        targets [
+          "integrationTest": {
+            testing {
+              dependsOnCheck true
+              javaForkOptions {
+                environment ["foo": "bar"]
+              }
+            }
+          },
+          "integrationTestProd": {
+            testing {
+              dependsOnCheck false
+            }
+          },
+        ]
+        dependencies {
+          implementation [ProjectDependency {}]
+        }
+      },
+    ]
+  }
+}

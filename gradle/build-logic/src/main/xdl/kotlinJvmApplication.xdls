@@ -1,0 +1,17 @@
+package org.jetbrains.kotlin
+
+import org.gradle
+
+record JvmDependencies with JvmComponentDependencies {
+}
+
+root KotlinJvmApplication {
+  kotlinJvmApplication {
+    compilerOptions: KotlinJvmCompilerOptions?
+    dependencies: JvmDependencies?
+  }
+}
+
+record KotlinJvmCompilerOptions {
+  jvmTarget: Int?
+}

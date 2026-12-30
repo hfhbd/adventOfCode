@@ -1,0 +1,30 @@
+package org.gradle
+
+import org.jetbrains.kotlin
+
+record JvmTestSuiteDependencies with JvmComponentDependencies {
+}
+
+extension JvmTestSuites for KotlinJvmApplication {
+  jvmTestSuites {
+    suites: [String: JvmTestSuite]
+  }
+}
+
+record JvmTestSuite {
+  dependencies: JvmTestSuiteDependencies?
+  targets: [String: JvmTestSuiteTarget]?
+}
+
+record JvmTestSuiteTarget {
+  testing: Testing?
+}
+
+record Testing {
+  dependsOnCheck: Bool = false
+  javaForkOptions: JavaForkOptions?
+}
+
+record JavaForkOptions {
+  environment: [String: String]?
+}
