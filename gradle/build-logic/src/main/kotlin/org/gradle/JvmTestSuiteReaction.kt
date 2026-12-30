@@ -37,7 +37,7 @@ class JvmTestSuiteReaction : Reaction<JvmTestSuites, Project> {
                             val testing = dclTestSuiteTarget.testing().orNull
                             if (testing != null) {
                                 context.tasks.named(LifecycleBasePlugin.CHECK_TASK_NAME) {
-                                    if (testing.dependsOnCheck().get()) {
+                                    if (testing.executesOnCheck().get()) {
                                         it.dependsOn(coreJvmTestSuite.testTask)
                                     }
                                 }

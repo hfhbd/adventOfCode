@@ -16,7 +16,7 @@ kotlinJvmApplication {
         targets [
           "integrationTest": {
             testing {
-              dependsOnCheck true
+              executesOnCheck true
               javaForkOptions {
                 environment ["foo": "bar"]
               }
@@ -24,7 +24,7 @@ kotlinJvmApplication {
           },
           "integrationTestProd": {
             testing {
-              dependsOnCheck false
+              executesOnCheck false
             }
           },
         ]
