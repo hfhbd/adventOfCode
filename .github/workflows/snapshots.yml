@@ -1,15 +1,16 @@
-name: Release
+name: Snapshots
 
 on:
   push:
     branches: [ main ]
 
 jobs:
-  publishMavenCentral:
+  publishToGitHubPackages:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
+      packages: write
 
     environment:
       name: CD
@@ -17,19 +18,19 @@ jobs:
 
     steps:
       - name: Set environment for version
-        uses: hfhbd/actions/setup-version@8c29f46bb4b72b12871c2d8d5316b2de0565e6dc # v0.0.5
+        uses: hfhbd/actions/setup-version@v0.0.5
         id: version
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/checkout@v7.0.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           build-scan-publish: true
           build-scan-terms-of-use-url: 'https://gradle.com/terms-of-service'
           build-scan-terms-of-use-agree: 'yes'
 
       - name: Release maven artifacts
-        run: ./gradlew publishAllPublicationsToMavenCentralSnapshotRepository -Pversion=${{ steps.version.outputs.version }}
+        run: ./gradlew publishAllPublicationsToGitHubPackagesRepository -Pversion=${{ steps.version.outputs.version }}
         env:
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.SIGNING_PRIVATE_KEY }}
           ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.SIGNING_PASSWORD }}
-          ORG_GRADLE_PROJECT_mavenCentralSnapshotUsername: ${{ secrets.CENTRAL_USERNAME }}
-          ORG_GRADLE_PROJECT_mavenCentralSnapshotPassword: ${{ secrets.CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ github.token }}
